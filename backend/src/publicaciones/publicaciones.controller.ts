@@ -20,6 +20,7 @@ import { IdValidoPipe } from '../validacion/id-valido.pipe.js';
 import { opcionesImagen } from '../imagenes/opciones-imagen.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
+import { PaginacionDto } from './dto/paginacion.dto.js';
 import { PublicacionesService } from './publicaciones.service.js';
 
 @Controller('publicaciones')
@@ -43,6 +44,15 @@ export class PublicacionesController {
     @UsuarioToken() usuario: PayloadToken,
   ) {
     return this.publicaciones.listar(filtros, usuario.sub);
+  }
+
+  //listar endpoint
+  @Get('guardadas')
+  listarGuardadas(
+    @Query() paginacion: PaginacionDto,
+    @UsuarioToken() usuario: PayloadToken,
+  ) {
+    return this.publicaciones.listarGuardadas(paginacion, usuario.sub);
   }
 
   @Get(':id')
@@ -76,5 +86,24 @@ export class PublicacionesController {
     @UsuarioToken() usuario: PayloadToken,
   ) {
     return this.publicaciones.quitarMeGusta(id, usuario.sub);
+  }
+
+  //guardar endpoint
+  @Post(':id/guardar')
+  guardar(
+    @Param('id', IdValidoPipe) id: string,
+    @UsuarioToken() usuario: PayloadToken,
+  ) {
+    return this.publicaciones.guardar(id, usuario.sub);
+  }
+
+  //sacar guardado endpoint
+  @Post(':id/quitar-guardado')
+  @HttpCode(HttpStatus.OK)
+  quitarGuardado(
+    @Param('id', IdValidoPipe) id: string,
+    @UsuarioToken() usuario: PayloadToken,
+  ) {
+    return this.publicaciones.quitarGuardado(id, usuario.sub);
   }
 }

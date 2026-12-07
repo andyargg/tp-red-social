@@ -10,6 +10,7 @@ import { PayloadToken } from '../auth/payload-token.js';
 import { ImagenesService } from '../imagenes/imagenes.service.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
+import { PaginacionDto } from './dto/paginacion.dto.js';
 import { Publicacion } from './publicacion.schema.js';
 
 export const DATOS_AUTOR = 'nombre apellido nombreUsuario imagenPerfil';
@@ -78,6 +79,21 @@ export class PublicacionesService {
     return { publicaciones, total, offset, limit };
   }
 
+  async listarGuardadas({ offset, limit }: PaginacionDto, yo: string) {
+    const filtro = { activa: true, guardadaPor: new Types.ObjectId(yo) };
+    const [publicaciones, total] = await Promise.all([
+      this.publicaciones.aggregate([
+        { $match: filtro },
+        { $sort: { createdAt: -1, _id: -1 } },
+        { $skip: offset },
+        { $limit: limit },
+        ...armarRespuesta(yo),
+      ]),
+      this.publicaciones.countDocuments(filtro),
+    ]);
+    return { publicaciones, total, offset, limit };
+  }
+
   obtener(id: string, yo: string) {
     return this.detalle(id, yo);
   }
@@ -116,6 +132,30 @@ export class PublicacionesService {
       throw new ConflictException(
         'No le habías dado me gusta a esta publicación',
       );
+    }
+    return this.detalle(id, yo);
+  }
+
+  async guardar(id: string, yo: string) {
+    const { modifiedCount } = await this.publicaciones.updateOne(
+      { _id: id, activa: true, guardadaPor: { $ne: yo } },
+      { $addToSet: { guardadaPor: yo } },
+    );
+    if (!modifiedCount) {
+      await this.buscarActiva(id);
+      throw new ConflictException('Ya tenés guardada esta publicación');
+    }
+    return this.detalle(id, yo);
+  }
+
+  async quitarGuardado(id: string, yo: string) {
+    const { modifiedCount } = await this.publicaciones.updateOne(
+      { _id: id, activa: true, guardadaPor: yo },
+      { $pull: { guardadaPor: yo } },
+    );
+    if (!modifiedCount) {
+      await this.buscarActiva(id);
+      throw new ConflictException('No tenías guardada esta publicación');
     }
     return this.detalle(id, yo);
   }
@@ -168,11 +208,23 @@ function armarRespuesta(yo: string): PipelineStage[] {
       $addFields: {
         cantidadMeGusta: { $size: '$meGusta' },
         meGustaYo: { $in: [new Types.ObjectId(yo), '$meGusta'] },
+        cantidadGuardados: { $size: { $ifNull: ['$guardadaPor', []] } },
+        guardadaYo: {
+          $in: [new Types.ObjectId(yo), { $ifNull: ['$guardadaPor', []] }],
+        },
         cantidadComentarios: {
           $ifNull: [{ $first: '$comentarios.total' }, 0],
         },
       },
     },
-    { $project: { meGusta: 0, comentarios: 0, activa: 0, __v: 0 } },
+    {
+      $project: {
+        meGusta: 0,
+        guardadaPor: 0,
+        comentarios: 0,
+        activa: 0,
+        __v: 0,
+      },
+    },
   ];
 }

@@ -27,6 +27,13 @@ export class Publicacion {
   })
   meGusta: Types.ObjectId[];
 
+  @Prop({
+    type: [{ type: MongooseSchema.Types.ObjectId, ref: Usuario.name }],
+    default: [],
+    index: true,
+  })
+  guardadaPor: Types.ObjectId[];
+
   @Prop({ type: Boolean, default: true })
   activa: boolean;
 }
