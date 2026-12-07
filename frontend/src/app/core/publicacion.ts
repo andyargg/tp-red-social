@@ -12,6 +12,8 @@ export interface Publicacion {
   imagen: string | null;
   cantidadMeGusta: number;
   meGustaYo: boolean;
+  cantidadGuardados: number;
+  guardadaYo: boolean;
   cantidadComentarios: number;
   createdAt: string;
 }

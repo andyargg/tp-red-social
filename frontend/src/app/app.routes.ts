@@ -39,6 +39,11 @@ export const routes: Routes = [
           import('./pages/publicacion/publicacion-detalle').then((m) => m.PublicacionDetalle),
       },
       {
+        path: 'guardados',
+        title: 'Guardados · Socialito',
+        loadComponent: () => import('./pages/guardados/guardados').then((m) => m.Guardados),
+      },
+      {
         path: 'mi-perfil',
         title: 'Mi perfil · Socialito',
         loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),

@@ -49,6 +49,22 @@ export class PublicacionesService {
     return this.http.delete<Publicacion>(`${this.url}/${id}/me-gusta`);
   }
 
+
+  //posts y get de guardados
+  guardar(id: string): Observable<Publicacion> {
+    return this.http.post<Publicacion>(`${this.url}/${id}/guardar`, null);
+  }
+
+  quitarGuardado(id: string): Observable<Publicacion> {
+    return this.http.post<Publicacion>(`${this.url}/${id}/quitar-guardado`, null);
+  }
+
+  guardadas(offset: number, limit: number): Observable<PaginaPublicaciones> {
+    return this.http.get<PaginaPublicaciones>(`${this.url}/guardadas`, {
+      params: { offset, limit },
+    });
+  }
+
   comentarios(id: string, offset = 0, limit = 10): Observable<PaginaComentarios> {
     return this.http.get<PaginaComentarios>(`${this.url}/${id}/comentarios`, {
       params: { offset, limit },

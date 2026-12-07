@@ -72,6 +72,19 @@
         {{ p.cantidadComentarios | plural: 'comentario' }}
       </a>
     }
+    <button
+      type="button"
+      class="secondary small guardar"
+      [class.activo]="p.guardadaYo"
+      [attr.aria-pressed]="p.guardadaYo"
+      (click)="alternarGuardado()"
+      [disabled]="procesando()"
+      [title]="p.guardadaYo ? 'Quitar de guardados' : 'Guardar'"
+    >
+      <app-icono nombre="marcador" [tamanio]="15" [relleno]="p.guardadaYo" />
+      <span class="num">{{ p.cantidadGuardados }}</span>
+      <span class="sr-only">{{ p.guardadaYo ? 'guardada' : 'guardar' }}</span>
+    </button>
   </footer>
 
   <div class="proyectado">

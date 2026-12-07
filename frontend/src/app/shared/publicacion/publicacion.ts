@@ -98,6 +98,27 @@ export class PublicacionCard {
     });
   }
 
+  protected alternarGuardado() {
+    const { _id, guardadaYo } = this.datos();
+    this.procesando.set(true);
+    const pedido = guardadaYo ? this.servicio.quitarGuardado(_id) : this.servicio.guardar(_id);
+    pedido.subscribe({
+      next: (actualizada) => {
+        this.datos.set(actualizada);
+        this.actualizada.emit(actualizada);
+        this.procesando.set(false);
+      },
+      error: (error) => {
+        this.procesando.set(false);
+        this.modal.abrir({
+          tipo: 'error',
+          titulo: guardadaYo ? 'No se pudo quitar de guardados' : 'No se pudo guardar',
+          mensaje: mensajeDeError(error),
+        });
+      },
+    });
+  }
+
   protected async eliminar() {
     const { _id, titulo } = this.datos();
     const confirmado = await this.modal.confirmar({

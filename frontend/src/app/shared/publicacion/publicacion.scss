@@ -137,6 +137,15 @@ footer {
     transform: scale(1.35);
   }
 }
+.guardar {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+.guardar.activo {
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
 .contador {
   display: inline-flex;
   align-items: center;
