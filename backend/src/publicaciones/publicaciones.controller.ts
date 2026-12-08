@@ -18,6 +18,7 @@ import type { PayloadToken } from '../auth/payload-token.js';
 import { UsuarioToken } from '../auth/payload-token.js';
 import { IdValidoPipe } from '../validacion/id-valido.pipe.js';
 import { opcionesImagen } from '../imagenes/opciones-imagen.js';
+import { CompartirDto } from './dto/compartir.dto.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
 import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
 import { PaginacionDto } from './dto/paginacion.dto.js';
@@ -53,6 +54,14 @@ export class PublicacionesController {
     @UsuarioToken() usuario: PayloadToken,
   ) {
     return this.publicaciones.listarGuardadas(paginacion, usuario.sub);
+  }
+
+  @Get('compartidas')
+  listarCompartidas(
+    @Query() paginacion: PaginacionDto,
+    @UsuarioToken() usuario: PayloadToken,
+  ) {
+    return this.publicaciones.listarCompartidas(paginacion, usuario.sub);
   }
 
   @Get(':id')
@@ -105,5 +114,14 @@ export class PublicacionesController {
     @UsuarioToken() usuario: PayloadToken,
   ) {
     return this.publicaciones.quitarGuardado(id, usuario.sub);
+  }
+
+  @Post(':id/compartir')
+  compartir(
+    @Param('id', IdValidoPipe) id: string,
+    @Body() dto: CompartirDto,
+    @UsuarioToken() usuario: PayloadToken,
+  ) {
+    return this.publicaciones.compartir(id, usuario.sub, dto.usuario);
   }
 }

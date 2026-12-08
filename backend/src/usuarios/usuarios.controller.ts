@@ -38,6 +38,11 @@ export class UsuariosController {
     return this.usuarios.listar();
   }
 
+  @Get('para-compartir')
+  listarParaCompartir(@UsuarioToken() usuario: PayloadToken) {
+    return this.usuarios.listarParaCompartir(usuario.sub);
+  }
+
   @Post()
   @UseGuards(AdminGuard)
   @UseInterceptors(FileInterceptor('imagenPerfil', opcionesImagen))

@@ -5,6 +5,7 @@ import { ImagenesModule } from '../imagenes/imagenes.module.js';
 import { ComentariosController } from './comentarios.controller.js';
 import { ComentariosService } from './comentarios.service.js';
 import { Comentario, ComentarioSchema } from './comentario.schema.js';
+import { Compartido, CompartidoSchema } from './compartido.schema.js';
 import { EstadisticasController } from './estadisticas.controller.js';
 import { EstadisticasService } from './estadisticas.service.js';
 import { Publicacion, PublicacionSchema } from './publicacion.schema.js';
@@ -18,6 +19,7 @@ import { PublicacionesService } from './publicaciones.service.js';
     MongooseModule.forFeature([
       { name: Publicacion.name, schema: PublicacionSchema },
       { name: Comentario.name, schema: ComentarioSchema },
+      { name: Compartido.name, schema: CompartidoSchema },
     ]),
   ],
   controllers: [

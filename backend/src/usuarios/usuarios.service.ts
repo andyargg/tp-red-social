@@ -55,6 +55,13 @@ export class UsuariosService {
     return this.usuarios.find().sort({ createdAt: -1, _id: -1 });
   }
 
+  listarParaCompartir(yo: string) {
+    return this.usuarios
+      .find({ _id: { $ne: yo }, activo: true })
+      .select('nombre apellido nombreUsuario imagenPerfil')
+      .sort({ nombreUsuario: 1 });
+  }
+
   async cambiarEstado(id: string, activo: boolean, admin: string) {
     if (!activo && id === admin) {
       throw new BadRequestException('No podés deshabilitar tu propia cuenta');
