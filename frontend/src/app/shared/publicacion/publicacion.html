@@ -85,7 +85,20 @@
       <span class="num">{{ p.cantidadGuardados }}</span>
       <span class="sr-only">{{ p.guardadaYo ? 'guardada' : 'guardar' }}</span>
     </button>
+    <button
+      type="button"
+      class="secondary small compartir"
+      (click)="compartiendo.set(true)"
+      title="Compartir"
+    >
+      <app-icono nombre="compartir" [tamanio]="15" />
+      <span class="sr-only">compartir</span>
+    </button>
   </footer>
+
+  @if (compartiendo()) {
+    <app-compartir [publicacion]="p._id" (cerrado)="compartiendo.set(false)" />
+  }
 
   <div class="proyectado">
     <ng-content />

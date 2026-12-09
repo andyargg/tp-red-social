@@ -6,6 +6,7 @@ import {
   Comentario,
   Orden,
   PaginaComentarios,
+  PaginaCompartidas,
   PaginaPublicaciones,
   Publicacion,
 } from './publicacion';
@@ -61,6 +62,16 @@ export class PublicacionesService {
 
   guardadas(offset: number, limit: number): Observable<PaginaPublicaciones> {
     return this.http.get<PaginaPublicaciones>(`${this.url}/guardadas`, {
+      params: { offset, limit },
+    });
+  }
+
+  compartir(id: string, usuario: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/${id}/compartir`, { usuario });
+  }
+
+  compartidas(offset: number, limit: number): Observable<PaginaCompartidas> {
+    return this.http.get<PaginaCompartidas>(`${this.url}/compartidas`, {
       params: { offset, limit },
     });
   }

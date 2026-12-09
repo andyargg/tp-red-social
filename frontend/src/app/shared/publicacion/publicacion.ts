@@ -7,6 +7,7 @@ import { mensajeDeError } from '../../core/errores';
 import { Publicacion } from '../../core/publicacion';
 import { PublicacionesService } from '../../core/publicaciones.service';
 import { Avatar } from '../avatar';
+import { Compartir } from '../compartir';
 import { ImagenRespaldoDirective } from '../directivas/imagen-respaldo.directive';
 import { NombreCompletoPipe } from '../pipes/nombre-completo.pipe';
 import { PluralPipe } from '../pipes/plural.pipe';
@@ -21,6 +22,7 @@ import { ModalService } from '../modal/modal.service';
     DatePipe,
     RouterLink,
     Avatar,
+    Compartir,
     Icono,
     ImagenRespaldoDirective,
     NombreCompletoPipe,
@@ -46,6 +48,7 @@ export class PublicacionCard {
   protected readonly datos = linkedSignal(() => this.publicacion());
   protected readonly procesando = signal(false);
   protected readonly latido = signal(false);
+  protected readonly compartiendo = signal(false);
   protected readonly esMia = computed(() => this.auth.usuario()?._id === this.datos().autor._id);
   protected readonly puedoEliminar = computed(
     () => this.esMia() || this.auth.usuario()?.perfil === 'administrador',
@@ -54,7 +57,7 @@ export class PublicacionCard {
   protected abrir(evento: MouseEvent) {
     if (this.grande()) return;
     const destino = evento.target as HTMLElement | null;
-    if (destino?.closest('a, button, input, textarea, select, label, .proyectado')) return;
+    if (destino?.closest('a, button, input, textarea, select, label, dialog, .proyectado')) return;
     if (window.getSelection()?.toString()) return;
     const ruta = ['/publicaciones', this.datos()._id];
     if (evento.ctrlKey || evento.metaKey || evento.shiftKey) {

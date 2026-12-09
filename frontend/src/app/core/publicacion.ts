@@ -36,6 +36,17 @@ export interface PaginaPublicaciones extends Pagina {
   publicaciones: Publicacion[];
 }
 
+export interface Compartida {
+  _id: string;
+  publicacion: Publicacion;
+  deUsuario: Autor;
+  createdAt: string;
+}
+
+export interface PaginaCompartidas extends Pagina {
+  compartidas: Compartida[];
+}
+
 export interface PaginaComentarios extends Pagina {
   comentarios: Comentario[];
 }

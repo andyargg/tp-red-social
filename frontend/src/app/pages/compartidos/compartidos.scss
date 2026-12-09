@@ -1,0 +1,11 @@
+.compartida-por {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.compartida-por strong {
+  color: var(--accent-text);
+}

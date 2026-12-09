@@ -44,6 +44,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/guardados/guardados').then((m) => m.Guardados),
       },
       {
+        path: 'compartidos',
+        title: 'Compartidos · Socialito',
+        loadComponent: () => import('./pages/compartidos/compartidos').then((m) => m.Compartidos),
+      },
+      {
         path: 'mi-perfil',
         title: 'Mi perfil · Socialito',
         loadComponent: () => import('./pages/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
