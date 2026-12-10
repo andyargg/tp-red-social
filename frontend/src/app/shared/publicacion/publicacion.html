@@ -92,12 +92,17 @@
       title="Compartir"
     >
       <app-icono nombre="compartir" [tamanio]="15" />
+      <span class="num">{{ p.cantidadCompartidos }}</span>
       <span class="sr-only">compartir</span>
     </button>
   </footer>
 
   @if (compartiendo()) {
-    <app-compartir [publicacion]="p._id" (cerrado)="compartiendo.set(false)" />
+    <app-compartir
+      [publicacion]="p._id"
+      (compartida)="sumarCompartido()"
+      (cerrado)="compartiendo.set(false)"
+    />
   }
 
   <div class="proyectado">

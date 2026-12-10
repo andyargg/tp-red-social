@@ -183,7 +183,7 @@ describe('Publicaciones (e2e)', () => {
         .expect(400);
       expect(res.body.message).toEqual(
         expect.arrayContaining([
-          'orden debe ser "fecha" o "meGusta"',
+          'orden debe ser "fecha", "meGusta", "guardados" o "compartidos"',
           'limit debe ser al menos 1',
           'usuario debe ser un id válido',
         ]),

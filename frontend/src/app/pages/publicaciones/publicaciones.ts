@@ -20,6 +20,12 @@ export class Publicaciones {
   protected readonly auth = inject(AuthService);
   private readonly servicio = inject(PublicacionesService);
 
+  protected readonly ordenes: { valor: Orden; texto: string }[] = [
+    { valor: 'fecha', texto: 'Más recientes' },
+    { valor: 'meGusta', texto: 'Más me gusta' },
+    { valor: 'guardados', texto: 'Más guardadas' },
+    { valor: 'compartidos', texto: 'Más compartidas' },
+  ];
   protected readonly orden = signal<Orden>('fecha');
   protected readonly pagina = signal(1);
   protected readonly publicaciones = signal<Publicacion[]>([]);

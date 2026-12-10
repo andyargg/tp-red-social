@@ -20,8 +20,15 @@
   gap: 1rem;
   margin-bottom: 1rem;
 }
+.barra .meta {
+  white-space: nowrap;
+}
 .segmentos {
   display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 0.2rem;
   gap: 0.2rem;
   background: var(--bg-surface);
@@ -29,7 +36,8 @@
   border-radius: 8px;
 }
 .segmentos button {
-  padding: 0.35rem 0.8rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.5rem;
   background: transparent;
   color: var(--text-secondary);
   font-size: 14px;

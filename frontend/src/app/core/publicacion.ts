@@ -2,7 +2,7 @@ import { Usuario } from './usuario';
 
 export type Autor = Pick<Usuario, '_id' | 'nombre' | 'apellido' | 'nombreUsuario' | 'imagenPerfil'>;
 
-export type Orden = 'fecha' | 'meGusta';
+export type Orden = 'fecha' | 'meGusta' | 'guardados' | 'compartidos';
 
 export interface Publicacion {
   _id: string;
@@ -14,6 +14,7 @@ export interface Publicacion {
   meGustaYo: boolean;
   cantidadGuardados: number;
   guardadaYo: boolean;
+  cantidadCompartidos: number;
   cantidadComentarios: number;
   createdAt: string;
 }

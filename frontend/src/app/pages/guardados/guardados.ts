@@ -45,6 +45,11 @@ export class Guardados {
     this.error.set(null);
     this.servicio.guardadas((this.pagina() - 1) * POR_PAGINA, POR_PAGINA).subscribe({
       next: ({ publicaciones, total }) => {
+        if (!publicaciones.length && this.pagina() > 1) {
+          this.pagina.update((p) => p - 1);
+          this.recargar();
+          return;
+        }
         this.publicaciones.set(publicaciones);
         this.total.set(total);
         this.cargando.set(false);

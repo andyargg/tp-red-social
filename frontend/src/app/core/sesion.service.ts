@@ -6,7 +6,7 @@ import { AuthService } from './auth.service';
 import { mensajeDeError } from './errores';
 import { usuarioDelToken, vencimiento } from './jwt';
 
-const AVISO_ANTES_DE_VENCER = 1 * 60 * 1000;
+const AVISO_ANTES_DE_VENCER = 5 * 60 * 1000;
 const TITULO_AVISO = 'Tu sesión está por vencer';
 const TOLERANCIA_ENTRE_PESTANIAS = 2_000;
 
@@ -88,7 +88,7 @@ export class SesionService {
     const extender = await this.modal.confirmar({
       tipo: 'info',
       titulo: TITULO_AVISO,
-      mensaje: 'Queda 1 minuto de sesión. ¿Querés extenderla?',
+      mensaje: 'Quedan 5 minutos de sesión. ¿Querés extenderla?',
       textoBoton: 'Extender sesión',
       textoCancelar: 'No, gracias',
     });
@@ -104,7 +104,7 @@ export class SesionService {
         this.modal.abrir({
           tipo: 'exito',
           titulo: 'Sesión extendida',
-          mensaje: 'Tu sesión dura 3 minutos más.',
+          mensaje: 'Tu sesión dura 15 minutos más.',
         });
       },
       error: (error) => {

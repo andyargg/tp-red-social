@@ -12,7 +12,10 @@ import { ImagenesService } from '../imagenes/imagenes.service.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { Compartido } from './compartido.schema.js';
 import { CrearPublicacionDto } from './dto/crear-publicacion.dto.js';
-import { ListarPublicacionesDto } from './dto/listar-publicaciones.dto.js';
+import {
+  ListarPublicacionesDto,
+  Orden,
+} from './dto/listar-publicaciones.dto.js';
 import { PaginacionDto } from './dto/paginacion.dto.js';
 import { Publicacion } from './publicacion.schema.js';
 
@@ -62,19 +65,37 @@ export class PublicacionesService {
     if (usuario) filtro.autor = new Types.ObjectId(usuario);
 
     const criterio: Record<string, 1 | -1> =
-      orden === 'meGusta'
-        ? { cantidadMeGusta: -1, createdAt: -1, _id: -1 }
-        : { createdAt: -1, _id: -1 };
+      orden === 'fecha'
+        ? { createdAt: -1, _id: -1 }
+        : { cantidad: -1, createdAt: -1, _id: -1 };
 
-    const contar: PipelineStage[] =
-      orden === 'meGusta'
-        ? [{ $addFields: { cantidadMeGusta: { $size: '$meGusta' } } }]
-        : [];
+    const contar: Record<Orden, PipelineStage[]> = {
+      fecha: [],
+      meGusta: [{ $addFields: { cantidad: { $size: '$meGusta' } } }],
+      guardados: [
+        {
+          $addFields: {
+            cantidad: { $size: { $ifNull: ['$guardadaPor', []] } },
+          },
+        },
+      ],
+      compartidos: [
+        {
+          $lookup: {
+            from: 'compartidos',
+            localField: '_id',
+            foreignField: 'publicacion',
+            as: 'compartidos',
+          },
+        },
+        { $addFields: { cantidad: { $size: '$compartidos' } } },
+      ],
+    };
 
     const [publicaciones, total] = await Promise.all([
       this.publicaciones.aggregate([
         { $match: filtro },
-        ...contar,
+        ...contar[orden],
         { $sort: criterio },
         { $skip: offset },
         { $limit: limit },
@@ -168,7 +189,7 @@ export class PublicacionesService {
   }
 
   async compartir(id: string, yo: string, para: string) {
-    if (para === yo) {
+    if (para.toLowerCase() === yo) {
       throw new BadRequestException('No podés compartirte una publicación');
     }
     await this.buscarActiva(id);
@@ -264,6 +285,15 @@ function armarRespuesta(yo: string): PipelineStage.FacetPipelineStage[] {
       },
     },
     {
+      $lookup: {
+        from: 'compartidos',
+        localField: '_id',
+        foreignField: 'publicacion',
+        as: 'compartidos',
+        pipeline: [{ $count: 'total' }],
+      },
+    },
+    {
       $addFields: {
         cantidadMeGusta: { $size: '$meGusta' },
         meGustaYo: { $in: [new Types.ObjectId(yo), '$meGusta'] },
@@ -274,6 +304,9 @@ function armarRespuesta(yo: string): PipelineStage.FacetPipelineStage[] {
         cantidadComentarios: {
           $ifNull: [{ $first: '$comentarios.total' }, 0],
         },
+        cantidadCompartidos: {
+          $ifNull: [{ $first: '$compartidos.total' }, 0],
+        },
       },
     },
     {
@@ -281,6 +314,8 @@ function armarRespuesta(yo: string): PipelineStage.FacetPipelineStage[] {
         meGusta: 0,
         guardadaPor: 0,
         comentarios: 0,
+        compartidos: 0,
+        cantidad: 0,
         activa: 0,
         __v: 0,
       },

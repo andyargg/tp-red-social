@@ -18,22 +18,16 @@
 
     <div class="barra">
       <div class="segmentos" role="group" aria-label="Ordenar publicaciones">
-        <button
-          type="button"
-          [class.activo]="orden() === 'fecha'"
-          [attr.aria-pressed]="orden() === 'fecha'"
-          (click)="ordenarPor('fecha')"
-        >
-          Más recientes
-        </button>
-        <button
-          type="button"
-          [class.activo]="orden() === 'meGusta'"
-          [attr.aria-pressed]="orden() === 'meGusta'"
-          (click)="ordenarPor('meGusta')"
-        >
-          Más me gusta
-        </button>
+        @for (o of ordenes; track o.valor) {
+          <button
+            type="button"
+            [class.activo]="orden() === o.valor"
+            [attr.aria-pressed]="orden() === o.valor"
+            (click)="ordenarPor(o.valor)"
+          >
+            {{ o.texto }}
+          </button>
+        }
       </div>
       @if (total()) {
         <span class="meta">

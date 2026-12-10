@@ -122,6 +122,10 @@ export class PublicacionCard {
     });
   }
 
+  protected sumarCompartido() {
+    this.datos.update((p) => ({ ...p, cantidadCompartidos: p.cantidadCompartidos + 1 }));
+  }
+
   protected async eliminar() {
     const { _id, titulo } = this.datos();
     const confirmado = await this.modal.confirmar({

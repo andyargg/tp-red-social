@@ -93,6 +93,7 @@ export class Compartir {
 
   readonly publicacion = input.required<string>();
   readonly cerrado = output();
+  readonly compartida = output();
 
   protected readonly usuarios = signal<Autor[]>([]);
   protected readonly texto = signal('');
@@ -113,6 +114,7 @@ export class Compartir {
     this.enviando.set(true);
     this.publicaciones.compartir(this.publicacion(), usuario._id).subscribe({
       next: () => {
+        this.compartida.emit();
         this.cerrar();
         this.modal.abrir({
           tipo: 'exito',
